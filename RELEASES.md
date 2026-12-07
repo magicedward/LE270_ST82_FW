@@ -10,6 +10,7 @@
 | V261202 | 2026-12-02 | 3a73026d | BMS | ST82_BMS_V261202.7z |
 | V261203 | 2026-12-03 | f634f3d9 | BMS / PILE | ST82_{BMS,PILE}_V261203.7z |
 | V261205 | 2026-12-05 | 41fb772c | BMS / PILE | ST82_{BMS,PILE}_V261205.7z + 差分包 |
+| V261208 | 2026-12-08 | BMS 4ec8b7b6 / PILE d78ecdb2 | BMS / PILE | ST82_{BMS,PILE}_V261208.7z + 差分包 |
 
 ## V261129 — 首个全功能版(2026-11-29,uniq 0xffb435a8)
 
@@ -47,3 +48,13 @@
 - 留痕加固:上行加成功与平台应答留痕、震动 kick 加留痕,cust_app 15 条含中文 log 串全改 ASCII。
 - OTA URL 上限 128→256,并把"超长"与"格式不符"两种拒绝分开报错。
 - 差分包改名带角色前缀 ST82_BMS_OTA_/ST82_PILE_OTA_,随全包发 V261203→V261205 差分。
+
+## V261208 — 三档节拍 + 桩版永不休眠(2026-12-08,BMS uniq 0x9ff8873e / PILE uniq 0x7ffb9aa8)
+
+包:`ST82_BMS_V261208.7z` / `ST82_PILE_V261208.7z` + 差分 `ST82_{BMS,PILE}_OTA_V261205-V261208.bin`
+
+- BMS 数据上报改三档节拍:充放电 30 s、唤醒 3 min、空闲 1 h(2026-12-07 需求)。
+- 平台 0x8900 下发参数后立即回报一条,不再等下一拍。
+- 新增 ±100 mA 睡眠电流门:电流超阈不休眠,休眠期心跳放宽到 5 min。
+- 桩版(PILE)永不休眠:整镜像关掉 auto-sleep,BMS 版功耗策略不变。
+- build.sh 睡眠校验按角色分岔,桩版期望「PILE role -> auto-sleep DISABLED」,不再拿 BMS 侧串假红;b/bb 自动归档选项入库。

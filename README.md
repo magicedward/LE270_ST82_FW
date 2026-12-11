@@ -13,6 +13,7 @@
 | V261203 | 2026-12-03 | f634f3d9 | BMS / PILE | [ST82_BMS_V261203.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261203.7z) / [ST82_PILE_V261203.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261203.7z) |
 | V261205 | 2026-12-05 | 41fb772c | BMS / PILE | 全包:[ST82_BMS_V261205.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261205.7z) / [ST82_PILE_V261205.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261205.7z)<br>差分:[BMS_OTA_V261203-V261205.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/BMS_OTA_V261203-V261205.bin) / [PILE_OTA_V261203-V261205.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/PILE_OTA_V261203-V261205.bin) |
 | V261208 | 2026-12-08 | BMS 4ec8b7b6 / PILE d78ecdb2 | BMS / PILE | 全包:[ST82_BMS_V261208.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261208.7z) / [ST82_PILE_V261208.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261208.7z)<br>差分:[ST82_BMS_OTA_V261205-V261208.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261205-V261208.bin) / [ST82_PILE_OTA_V261205-V261208.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261205-V261208.bin) |
+| V261211 | 2026-12-11 | 9ecf5e58 | BMS / PILE | 全包:[ST82_BMS_V261211.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261211.7z) / [ST82_PILE_V261211.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261211.7z)<br>差分:[ST82_BMS_OTA_V261208-V261211.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261208-V261211.bin) / [ST82_PILE_OTA_V261208-V261211.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261208-V261211.bin) |
 
 ## V261129 — 首个全功能版(2026-11-29,uniq 0xffb435a8)
 
@@ -68,3 +69,13 @@
 - 新增 ±100 mA 睡眠电流门:电流超阈不休眠,休眠期心跳放宽到 5 min。
 - 桩版(PILE)永不休眠:整镜像关掉 auto-sleep,BMS 版功耗策略不变。
 - build.sh 睡眠校验按角色分岔,桩版期望「PILE role -> auto-sleep DISABLED」,不再拿 BMS 侧串假红;b/bb 自动归档选项入库。
+
+## V261211 — 治断电循环 + 链路自愈(2026-12-11,BMS uniq 0xff3d9bf5 / PILE uniq 0x73ffb5b0)
+
+包:全包 [ST82_BMS_V261211.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261211.7z) / [ST82_PILE_V261211.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261211.7z);差分 [ST82_BMS_OTA_V261208-V261211.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261208-V261211.bin) / [ST82_PILE_OTA_V261208-V261211.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261208-V261211.bin)
+
+- 断电循环与 JT 离线根因一批修复:e.net 注册即报、BMS 读写整笔持 VDD_EXT 锁、connect 不交脏 fd、DNS 解析器绑 cid1、应答窗 300→1500 ms。
+- 链路自愈三件套:震动唤醒分档、PDP 掉线重拨、半死链路看门狗(两路独立审查的问题一并修掉)。
+- AT+OTA= 包类型字段改 0=全量包、1=差分包(2026-12-11 平台新口径),两角色断言与行为基线同步。
+- BMS 采集日志降噪 35 行/帧 → 2 行/帧:配置应答不打、汇总带压差、明细按变化触发。
+- 随发 V261208→V261211 双角色差分包(76.8 KB / 72.8 KB)。

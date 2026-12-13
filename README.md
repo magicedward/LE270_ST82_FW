@@ -15,6 +15,7 @@
 | V261208 | 2026-12-08 | BMS 4ec8b7b6 / PILE d78ecdb2 | BMS / PILE | 全包:[ST82_BMS_V261208.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261208.7z) / [ST82_PILE_V261208.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261208.7z)<br>差分:[ST82_BMS_OTA_V261205-V261208.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261205-V261208.bin) / [ST82_PILE_OTA_V261205-V261208.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261205-V261208.bin) |
 | V261211 | 2026-12-11 | 9ecf5e58 | BMS / PILE | 全包:[ST82_BMS_V261211.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261211.7z) / [ST82_PILE_V261211.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261211.7z)<br>差分:[ST82_BMS_OTA_V261208-V261211.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261208-V261211.bin) / [ST82_PILE_OTA_V261208-V261211.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261208-V261211.bin) |
 | V261212 | 2026-12-12 | 9ecf5e58 | BMS / PILE | OTA 测试版。全包:[ST82_BMS_V261212.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261212.7z) / [ST82_PILE_V261212.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261212.7z)<br>差分:[ST82_BMS_OTA_V261211-V261212.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261211-V261212.bin) / [ST82_PILE_OTA_V261211-V261212.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261211-V261212.bin) |
+| V261213 | 2026-12-13 | 55f14235 | BMS / PILE | 全包:[ST82_BMS_V261213.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261213.7z) / [ST82_PILE_V261213.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261213.7z)<br>差分:[ST82_BMS_OTA_V261212-V261213.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261212-V261213.bin) / [ST82_PILE_OTA_V261212-V261213.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261212-V261213.bin) |
 
 ## V261129 — 首个全功能版(2026-11-29,uniq 0xffb435a8)
 
@@ -88,3 +89,13 @@
 - 与 V261211 同一份源码(git_head 9ecf5e58),仅版本串与构建指纹不同,专用于真机走一遍 V261211→V261212 差分升级链路。
 - 同代码差分天然只有几 KB(PILE 包 3.6 KB,低于脚本 20 KB 的"空转包"提示线,属预期,非制包错误)。
 - 本版为测试版,不携带任何功能改动;双角色差分包齐发(BMS 3.7 KB / PILE 3.6 KB)。
+
+## V261213 — AT+OTA= 口径收口 + 升级可靠性(2026-12-13,BMS uniq 0x7fff15ed / PILE uniq 0xfe6b4134)
+
+包:全包 [ST82_BMS_V261213.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261213.7z) / [ST82_PILE_V261213.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261213.7z);差分 [ST82_BMS_OTA_V261212-V261213.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261212-V261213.bin) / [ST82_PILE_OTA_V261212-V261213.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261212-V261213.bin)
+
+- AT+OTA= 硬件栏改裸数字:申请条变 `AT+OTA=BMS,604,3,D1P805,0,0`,平台按数字解析,写 "V03" 对不上栏。
+- BMS 升级下载段新增独立防休眠票 bmsdl:下载是全流程最长一段,睡/醒抖会漏 JT 心跳应答触发半死链路看门狗拆链,整轮 FAIL phase=dl 白跑。
+- BMS 终态文本落盘 WAL(bms_rpt.d):先落盘再发、tmp+rename 转正、送达即停、同结论只写一次,判决后断电不再永久丢终态上报。
+- 门禁新增锁名长度检查(≤8 字符):超长票在 slpman 表里是静默建不上而非报错,20261210 的 "lock_table FULL" 曾因此白查一轮。
+- 随发 V261212→V261213 双角色差分包(60.2 KB / 64.3 KB,真实改动量级)。

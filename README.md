@@ -101,11 +101,10 @@
 - 门禁新增锁名长度检查(≤8 字符):超长票在 slpman 表里是静默建不上而非报错,20261210 的 "lock_table FULL" 曾因此白查一轮。
 - 随发 V261212→V261213 双角色差分包(60.2 KB / 64.3 KB,真实改动量级)。
 
-## V261217 — BMS 版产品档禁睡 + 上报口径收口(2026-12-17,BMS uniq 0xefd98403 / PILE uniq 0xf5d23481)
+## V261217 — 上报口径收口 + 链路加固(2026-12-17,BMS uniq 0xefd98403 / PILE uniq 0xf5d23481)
 
 包:全包 [ST82_BMS_V261217.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261217.7z) / [ST82_PILE_V261217.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261217.7z);差分 [ST82_BMS_OTA_V261213-V261217.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261213-V261217.bin) / [ST82_PILE_OTA_V261213-V261217.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261213-V261217.bin)
 
-- BMS 版产品档默认永不休眠:新增 `LE270_NO_SLEEP` 编译开关,桩版先例扩展到 BMS 版,禁睡日志恢复为规格逐字串。
 - BMS 升级上报口径按平台 12-15/16 新定案收口:终态前移到 0x25 校验通过当刻,DL 只报首尾,取消 VERIFY=OK/JUMP。
 - BMS 主动帧(TYPE=0x02)改 kick 立即上报,拍内夹掉等待,端到端 ≤2.05 s(2% 命中率边界写进规格)。
 - NT 下行加帧间闸门,消灭 60 s 处 0x55+0x06 粘包丢帧;闸门醒来复检 IAP 红线,放弃发送时自置的等待态与唤醒票。

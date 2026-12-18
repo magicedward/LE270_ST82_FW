@@ -18,6 +18,7 @@
 | V261213 | 2026-12-13 | 55f14235 | BMS / PILE | 全包:[ST82_BMS_V261213.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261213.7z) / [ST82_PILE_V261213.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261213.7z)<br>差分:[ST82_BMS_OTA_V261212-V261213.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261212-V261213.bin) / [ST82_PILE_OTA_V261212-V261213.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261212-V261213.bin) |
 | V261217 | 2026-12-17 | 2240995d | BMS / PILE | 全包:[ST82_BMS_V261217.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261217.7z) / [ST82_PILE_V261217.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261217.7z)<br>差分:[ST82_BMS_OTA_V261213-V261217.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261213-V261217.bin) / [ST82_PILE_OTA_V261213-V261217.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261213-V261217.bin) |
 | V261218 | 2026-12-18 | 63da3c0e | BMS / PILE | 全包:[ST82_BMS_V261218.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261218.7z) / [ST82_PILE_V261218.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261218.7z)<br>差分:[ST82_BMS_OTA_V261217-V261218.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261217-V261218.bin) / [ST82_PILE_OTA_V261217-V261218.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261217-V261218.bin) |
+| V261219 | 2026-12-19 | 1c7c7146 | BMS / PILE | 全包:[ST82_BMS_V261219.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261219.7z) / [ST82_PILE_V261219.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261219.7z)<br>差分:[ST82_BMS_OTA_V261218-V261219.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261218-V261219.bin) / [ST82_PILE_OTA_V261218-V261219.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261218-V261219.bin) |
 
 ## V261129 — 首个全功能版(2026-11-29,uniq 0xffb435a8)
 
@@ -122,3 +123,13 @@
 - 主机测试补齐:mock_bms 加应答延迟旋钮(旧 mock "发请求⇒立刻有新帧"恒真,这一族缺陷测不出来),新增 6 节 52 条断言,牙齿检查失败值与现场投诉逐字对上。
 - 发布工具:新增 release_dual.sh,两支固件一条命令发完、每支只出最新差分包。
 - 随发 V261217→V261218 双角色差分包(62.7 KB / 63.2 KB)。
+
+## V261219 — 改参数三段必达(2026-12-19,BMS uniq 0x7fbf24ac / PILE uniq 0x6d9edabc)
+
+包:全包 [ST82_BMS_V261219.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261219.7z) / [ST82_PILE_V261219.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261219.7z);差分 [ST82_BMS_OTA_V261218-V261219.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261218-V261219.bin) / [ST82_PILE_OTA_V261218-V261219.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261218-V261219.bin)
+
+- 后台改参数做成三段必达:写按从机 0x02 回显重发(≤10 遍,始终不回显则 0x0001 如实回 result=1)、读先等在飞与回显再每 400 ms 重问、报要"新帧+交给 socket+平台按流水号 ack"三段齐全才销账,现场"改了半小时才生效"的尾巴就此闭合。
+- NT 帧间闸门 BMS_TX_GAP_MS 20→50 ms:旧值是拿"交给驱动的时刻+估算线时间"算的,出脚受调度与 FIFO 影响这段差值从没进账。
+- 新增 `JT set echo` 回读比对日志:设置被 ack 后记 (标识,期望值),下一拍真新帧逐字节比,打 match/ABSENT/MISMATCH——"参数不生效"工单当场分清是设备没应用还是单位取整/读写不同变量。
+- host_test:mock_bms 加丢回显/丢读应答两档故障注入,新增 4 节 101 条 + 16 条断言,核心那条"补报的 0x0900 必须带新值"两次牙齿检查都红回旧签名。
+- 随发 V261218→V261219 双角色差分包(64.6 KB / 65.1 KB)。

@@ -19,6 +19,7 @@
 | V261217 | 2026-12-17 | 2240995d | BMS / PILE | 全包:[ST82_BMS_V261217.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261217.7z) / [ST82_PILE_V261217.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261217.7z)<br>差分:[ST82_BMS_OTA_V261213-V261217.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261213-V261217.bin) / [ST82_PILE_OTA_V261213-V261217.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261213-V261217.bin) |
 | V261218 | 2026-12-18 | 63da3c0e | BMS / PILE | 全包:[ST82_BMS_V261218.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261218.7z) / [ST82_PILE_V261218.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261218.7z)<br>差分:[ST82_BMS_OTA_V261217-V261218.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261217-V261218.bin) / [ST82_PILE_OTA_V261217-V261218.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261217-V261218.bin) |
 | V261219 | 2026-12-19 | 1c7c7146 | BMS / PILE | 全包:[ST82_BMS_V261219.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261219.7z) / [ST82_PILE_V261219.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261219.7z)<br>差分:[ST82_BMS_OTA_V261218-V261219.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261218-V261219.bin) / [ST82_PILE_OTA_V261218-V261219.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261218-V261219.bin) |
+| V261224 | 2026-12-24 | 1ec1566d | BMS / PILE | 全包:[ST82_BMS_V261224.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261224.7z) / [ST82_PILE_V261224.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261224.7z)<br>差分:[ST82_BMS_OTA_V261219-V261224.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261219-V261224.bin) / [ST82_PILE_OTA_V261219-V261224.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261219-V261224.bin) |
 
 ## V261129 — 首个全功能版(2026-11-29,uniq 0xffb435a8)
 
@@ -133,3 +134,14 @@
 - 新增 `JT set echo` 回读比对日志:设置被 ack 后记 (标识,期望值),下一拍真新帧逐字节比,打 match/ABSENT/MISMATCH——"参数不生效"工单当场分清是设备没应用还是单位取整/读写不同变量。
 - host_test:mock_bms 加丢回显/丢读应答两档故障注入,新增 4 节 101 条 + 16 条断言,核心那条"补报的 0x0900 必须带新值"两次牙齿检查都红回旧签名。
 - 随发 V261218→V261219 双角色差分包(64.6 KB / 65.1 KB)。
+
+## V261224 — BMS 升级改走 55AA 链路 + 机柜地址(2026-12-24,BMS uniq 0xd78fcdd1 / PILE uniq 0xff5f1dfc)
+
+包:全包 [ST82_BMS_V261224.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261224.7z) / [ST82_PILE_V261224.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261224.7z);差分 [ST82_BMS_OTA_V261219-V261224.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261219-V261224.bin) / [ST82_PILE_OTA_V261219-V261224.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261219-V261224.bin)
+
+- BMS 固件升级引擎改走 55AA 链路(bms_upg):A0 复位进升级→A2 包信息→A3 严格一问一答→A4 跳转,marker 断点续刷;旧 Modbus IAP 宏隔离、默认停用,两引擎 marker 与包文件各自独立。
+- 55AA 引擎一波修复:帧长口径对齐从机 512 B/帧与整包 AppSize、首帧 0x82、分片 4 字节对齐、读写/续刷/终态收口,进度事件补齐 BMS OTA 前缀对齐平台口径。
+- 铁塔角色门禁:充电桩版(JT_ROLE_PILE=1)不启铁塔后端;机柜地址新增 app_cabinet(host:port 校验、cabinet.d 原子落盘、RAM 缓存、每日上报判据纯函数),经 0x8300 `AT+DSERVER=` 下发、0x0300 回 `AT+USERVER=` 上报。
+- 修复质变:BMS 升级引起的 4G 重启不再误发 4G 申请条;E_PROBE 支回填 marker 给"在途让路"留自愈出口;app_cabinet 下溢保护与 clear 返回值修复。
+- 测试:test_upg 46 条 + test_upg_session 74 条(mock_upg 回放整轮会话)+ 机柜 4 节 + 铁塔门禁 1 节,3416 断言 0 失败。
+- 随发 V261219→V261224 双角色差分包(77.3 KB / 72.7 KB)。

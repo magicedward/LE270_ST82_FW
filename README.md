@@ -21,6 +21,7 @@
 | V261219 | 2026-12-19 | 1c7c7146 | BMS / PILE | 全包:[ST82_BMS_V261219.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261219.7z) / [ST82_PILE_V261219.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261219.7z)<br>差分:[ST82_BMS_OTA_V261218-V261219.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261218-V261219.bin) / [ST82_PILE_OTA_V261218-V261219.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261218-V261219.bin) |
 | V261224 | 2026-12-24 | 1ec1566d | BMS / PILE | 全包:[ST82_BMS_V261224.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261224.7z) / [ST82_PILE_V261224.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261224.7z)<br>差分:[ST82_BMS_OTA_V261219-V261224.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261219-V261224.bin) / [ST82_PILE_OTA_V261219-V261224.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261219-V261224.bin) |
 | V261225 | 2026-12-25 | f8f4fd71 | BMS / PILE | 全包:[ST82_BMS_V261225.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261225.7z) / [ST82_PILE_V261225.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261225.7z)<br>差分:[ST82_BMS_OTA_V261224-V261225.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261224-V261225.bin) / [ST82_PILE_OTA_V261224-V261225.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261224-V261225.bin) |
+| V261226 | 2026-12-25 | f1be8605 | BMS / PILE | 全包:[ST82_BMS_V261226.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261226.7z) / [ST82_PILE_V261226.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261226.7z)<br>差分:[ST82_BMS_OTA_V261225-V261226.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261225-V261226.bin) / [ST82_PILE_OTA_V261225-V261226.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261225-V261226.bin) |
 
 ## V261129 — 首个全功能版(2026-11-29,uniq 0xffb435a8)
 
@@ -155,3 +156,11 @@
 - BMS 版本按字节提取(codec 与升级流程文档同步修订)。
 - DONE 后拦截旧缓存帧:升级终态已落盘后仍周期性上报旧帧会让平台把已升到的新版本档案倒回旧值,升级闭环后这一路改为宁缺不报。
 - 随发 V261224→V261225 双角色差分包(60.5 KB / 63.6 KB)。
+
+## V261226 — 55AA 升级时序与状态上报收口(2026-12-25,BMS uniq 0xfc1f63cf / PILE uniq 0xecc7d8c8)
+
+包:全包 [ST82_BMS_V261226.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261226.7z) / [ST82_PILE_V261226.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261226.7z);差分 [ST82_BMS_OTA_V261225-V261226.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261225-V261226.bin) / [ST82_PILE_OTA_V261225-V261226.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261225-V261226.bin)
+
+- 55AA 升级时序对齐真机:升级状态上报全档收口(WR 各进度都报、会话隔离、失败也能上报);A0/擦除/A4 容错与静默窗按实测参数收口,A3 改顺序读。
+- 同步文档:55AA 升级时序表更新到当前参数(A0 10 轮、擦除 20 s、A4 静默 8 s)。
+- 随发 V261225→V261226 双角色差分包(42.7 KB / 47.5 KB)。

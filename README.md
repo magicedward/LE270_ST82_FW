@@ -23,6 +23,7 @@
 | V261225 | 2026-12-25 | f8f4fd71 | BMS / PILE | 全包:[ST82_BMS_V261225.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261225.7z) / [ST82_PILE_V261225.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261225.7z)<br>差分:[ST82_BMS_OTA_V261224-V261225.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261224-V261225.bin) / [ST82_PILE_OTA_V261224-V261225.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261224-V261225.bin) |
 | V261226 | 2026-12-25 | f1be8605 | BMS / PILE | 全包:[ST82_BMS_V261226.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261226.7z) / [ST82_PILE_V261226.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261226.7z)<br>差分:[ST82_BMS_OTA_V261225-V261226.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261225-V261226.bin) / [ST82_PILE_OTA_V261225-V261226.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261225-V261226.bin) |
 | V261227 | 2026-12-25 | 3213e239 | BMS / PILE | 全包:[ST82_BMS_V261227.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261227.7z) / [ST82_PILE_V261227.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261227.7z)<br>差分:[ST82_BMS_OTA_V261226-V261227.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261226-V261227.bin) / [ST82_PILE_OTA_V261226-V261227.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261226-V261227.bin) |
+| V261228 | 2026-12-25 | 142e916b | BMS / PILE | 全包:[ST82_BMS_V261228.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261228.7z) / [ST82_PILE_V261228.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261228.7z)<br>差分:[ST82_BMS_OTA_V261227-V261228.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261227-V261228.bin) / [ST82_PILE_OTA_V261227-V261228.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261227-V261228.bin) |
 
 ## V261129 — 首个全功能版(2026-11-29,uniq 0xffb435a8)
 
@@ -175,3 +176,11 @@
 - 编译收口:该宏为 0 时未使用函数曾致 -Werror 编译失败,本版修掉;test_jt808 同步补 134 行断言。
 - release_dual 脚本位置/版本口径随本版同步。
 - 随发 V261226→V261227 双角色差分包(67.2 KB / 67.7 KB)。
+
+## V261228 — 55AA 下载段包尾拼接错位修复(2026-12-25,BMS uniq 0x78ab7235 / PILE uniq 0xadbf1b32)
+
+包:全包 [ST82_BMS_V261228.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_V261228.7z) / [ST82_PILE_V261228.7z](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_V261228.7z);差分 [ST82_BMS_OTA_V261227-V261228.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_BMS_OTA_V261227-V261228.bin) / [ST82_PILE_OTA_V261227-V261228.bin](https://github.com/magicedward/LE270_ST82_FW/raw/master/ST82_PILE_OTA_V261227-V261228.bin)
+
+- 55AA 下载段滑窗余数拼接错位修复:旧实现 memmove 移位方向写反,包总长 %512 落在 (0,12) 时文件尾 12 字节被拼坏,偶发升级 FAIL phase=dl err=-2,且越界读到滑窗缓冲外;buf 紧凑尺寸断言与回放测试同步加强。
+- 下载结果回调校验收口:ota_fetch 回调 → worker 的完成交班(状态/返回码/代次/接受值 + 字节记账)统一走这一个通道,下载路径不再依赖回调时序。
+- 随发 V261227→V261228 双角色差分包(64.4 KB / 63.9 KB)。
